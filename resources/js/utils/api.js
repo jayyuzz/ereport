@@ -6,6 +6,9 @@ export const $api = ofetch.create({
     const accessToken = useCookie('accessToken').value
     if (accessToken)
       options.headers.append('Authorization', `Bearer ${accessToken}`)
+    const semester = useCookie('semester').value
+    if (semester?.semester_id)
+      options.headers.append('X-Semester-Id', String(semester.semester_id))
     options.headers.append('accept', `application/json`)
   },
   async onResponseError({ request, response, options }) {

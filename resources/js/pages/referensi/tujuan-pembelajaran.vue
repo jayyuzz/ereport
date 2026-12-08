@@ -1,4 +1,6 @@
 <script setup>
+const directTpText = ref('')
+const savingDirectTp = ref(false)
 definePage({
   meta: {
     action: 'read',
@@ -679,23 +681,58 @@ const getRombel = (tp_mapel) => {
               </VCol>
               <VCol cols="12" v-if="showUpload">
                 <VRow no-gutters>
-                  <VCol cols="12" md="3" class="d-flex align-items-center">
-                    <label class="v-label text-body-2 text-high-emphasis" for="template_excel">Template Excel</label>
+                  <VCol cols="12" md="3" class="d-flex align-items-start pt-2">
+                    <label class="v-label text-body-2 text-high-emphasis">Tujuan Pembelajaran</label>
                   </VCol>
                   <VCol cols="12" md="9">
-                    <VRow no-gutters>
-                      <VCol cols="6">
-                        <VFileInput id="template_excel" v-model="form.template_excel"
-                          :error-messages="errors.template_excel"
-                          accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                          label="Unggah Template Excel" />
-                      </VCol>
-                      <VCol cols="6">
-                        <VBtn color="primary" class="ms-3" block :href="linkTemplateTp" target="_blank">
-                          Unduh Template TP
-                        </VBtn>
-                      </VCol>
-                    </VRow>
+                    <VTextarea
+                      v-model="directTpText"
+                      rows="4"
+                      placeholder="Ketik atau paste Tujuan Pembelajaran di sini (1 baris = 1 TP)..."
+                      class="mb-2"
+                    />
+                    <div class="d-flex gap-2">
+                      <VBtn
+                        size="small"
+                        variant="tonal"
+                        color="secondary"
+                        @click="() => {
+                          const cp = dataCp.find(c => c.cp_id === form.cp_id)
+                          if (cp?.deskripsi) {
+                            directTpText = cp.deskripsi.split(/[.;]/).map(s => s.trim()).filter(Boolean).join('\n')
+                          }
+                        }"
+                      >
+                        Buat Draf dari CP
+                      </VBtn>
+                      <VBtn
+                        size="small"
+                        color="success"
+                        :loading="savingDirectTp"
+                        @click="async () => {
+                          if (!directTpText.trim()) return
+                          savingDirectTp = true
+                          try {
+                            await $api('/manual/tp-direct', {
+                              method: 'POST',
+                              body: {
+                                pembelajaran_id: form.pembelajaran_id,
+                                cp_id: form.cp_id || null,
+                                kd_id: form.kompetensi_dasar_id || null,
+                                tp_list: directTpText,
+                              },
+                            })
+                            directTpText = ''
+                            isDialogVisible = false
+                            fetchData()
+                          } finally {
+                            savingDirectTp = false
+                          }
+                        }"
+                      >
+                        Simpan TP Langsung
+                      </VBtn>
+                    </div>
                   </VCol>
                 </VRow>
               </VCol>

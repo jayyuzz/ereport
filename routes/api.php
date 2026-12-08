@@ -9,6 +9,7 @@ use App\Http\Controllers\SinkronisasiController;
 use App\Http\Controllers\PtkController;
 use App\Http\Controllers\RombelController;
 use App\Http\Controllers\PdController;
+use App\Http\Controllers\ManualDataController;
 use App\Http\Controllers\ReferensiController;
 use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\UkkController;
@@ -174,5 +175,47 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::group(['prefix' => 'monitoring'], function () {
         Route::get('/', [MonitoringController::class, 'index']);
         Route::post('/get-data', [MonitoringController::class, 'get_data']);
+    });
+    Route::group(['prefix' => 'manual'], function () {
+        Route::get('/jurusan-sp', [ManualDataController::class, 'indexJurusan']);
+        Route::post('/jurusan-sp', [ManualDataController::class, 'storeJurusan']);
+        Route::put('/jurusan-sp/{id}', [ManualDataController::class, 'updateJurusan']);
+        Route::delete('/jurusan-sp/{id}', [ManualDataController::class, 'destroyJurusan']);
+
+        Route::get('/guru', [ManualDataController::class, 'indexGuru']);
+        Route::post('/guru', [ManualDataController::class, 'storeGuru']);
+        Route::put('/guru/{id}', [ManualDataController::class, 'updateGuru']);
+        Route::delete('/guru/{id}', [ManualDataController::class, 'destroyGuru']);
+
+        Route::get('/rombel', [ManualDataController::class, 'indexRombel']);
+        Route::post('/rombel', [ManualDataController::class, 'storeRombel']);
+        Route::put('/rombel/{id}', [ManualDataController::class, 'updateRombel']);
+        Route::delete('/rombel/{id}', [ManualDataController::class, 'destroyRombel']);
+
+        Route::get('/siswa', [ManualDataController::class, 'indexSiswa']);
+        Route::post('/siswa', [ManualDataController::class, 'storeSiswa']);
+        Route::put('/siswa/{id}', [ManualDataController::class, 'updateSiswa']);
+        Route::delete('/siswa/{id}', [ManualDataController::class, 'destroySiswa']);
+
+        Route::get('/pembelajaran', [ManualDataController::class, 'indexPembelajaran']);
+        Route::post('/pembelajaran', [ManualDataController::class, 'storePembelajaran']);
+        Route::put('/pembelajaran/{id}', [ManualDataController::class, 'updatePembelajaran']);
+        Route::delete('/pembelajaran/{id}', [ManualDataController::class, 'destroyPembelajaran']);
+
+        Route::get('/sekolah', [ManualDataController::class, 'showSekolah']);
+        Route::put('/sekolah', [ManualDataController::class, 'updateSekolah']);
+
+        Route::get('/ekskul', [ManualDataController::class, 'indexEkskul']);
+        Route::post('/ekskul', [ManualDataController::class, 'storeEkskul']);
+        Route::put('/ekskul/{id}', [ManualDataController::class, 'updateEkskul']);
+        Route::delete('/ekskul/{id}', [ManualDataController::class, 'destroyEkskul']);
+
+        Route::get('/dudi', [ManualDataController::class, 'indexDudi']);
+        Route::post('/dudi', [ManualDataController::class, 'storeDudi']);
+        Route::put('/dudi/{id}', [ManualDataController::class, 'updateDudi']);
+        Route::delete('/dudi/{id}', [ManualDataController::class, 'destroyDudi']);
+
+        Route::post('/tp-direct', [ManualDataController::class, 'storeTpDirect']);
+        Route::get('/rekap-cetak', [ManualDataController::class, 'rekapCetak']);
     });
 });

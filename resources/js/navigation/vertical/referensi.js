@@ -1,5 +1,143 @@
 export default [
   {
+    title: 'Input Data Manual',
+    icon: 'list',
+    action: 'read',
+    subject: 'Administrator',
+    children: [
+      {
+        title: 'Sekolah & Jurusan',
+        icon: 'building',
+        action: 'read',
+        subject: 'Administrator',
+        children: [
+          {
+            title: 'Profil Sekolah',
+            to: 'manual-sekolah',
+            icon: 'school',
+            action: 'read',
+            subject: 'Administrator',
+          },
+          {
+            title: 'Jurusan Sekolah',
+            to: 'manual-jurusan',
+            icon: 'building',
+            action: 'read',
+            subject: 'Administrator',
+          },
+        ],
+      },
+      {
+        title: 'Referensi GTK',
+        icon: 'graduation-cap',
+        action: 'read',
+        subject: 'Administrator',
+        children: [
+          {
+            title: 'Guru',
+            to: 'manual-guru',
+            icon: 'graduation-cap',
+            action: 'read',
+            subject: 'Administrator',
+          },
+          {
+            title: 'Tendik',
+            to: 'manual-tendik',
+            icon: 'graduation-cap',
+            action: 'read',
+            subject: 'Administrator',
+          },
+          {
+            title: 'Instruktur',
+            to: 'manual-instruktur',
+            icon: 'graduation-cap',
+            action: 'read',
+            subject: 'Administrator',
+          },
+          {
+            title: 'Asesor',
+            to: 'manual-asesor',
+            icon: 'graduation-cap',
+            action: 'read',
+            subject: 'Administrator',
+          },
+        ],
+      },
+      {
+        title: 'Rombongan Belajar',
+        icon: 'building',
+        action: 'read',
+        subject: 'Administrator',
+        children: [
+          {
+            title: 'Reguler',
+            to: 'manual-rombel',
+            icon: 'building',
+            action: 'read',
+            subject: 'Administrator',
+          },
+          {
+            title: 'Matpel Pilihan',
+            to: 'manual-rombel-pilihan',
+            icon: 'building',
+            action: 'read',
+            subject: 'Administrator',
+          },
+        ],
+      },
+      {
+        title: 'Peserta Didik',
+        icon: 'users',
+        action: 'read',
+        subject: 'Administrator',
+        children: [
+          {
+            title: 'PD Aktif',
+            to: 'manual-siswa',
+            icon: 'users',
+            action: 'read',
+            subject: 'Administrator',
+          },
+          {
+            title: 'PD Keluar',
+            to: 'manual-siswa-keluar',
+            icon: 'users',
+            action: 'read',
+            subject: 'Administrator',
+          },
+        ],
+      },
+      {
+        title: 'Mata Pelajaran',
+        to: 'manual-pembelajaran',
+        icon: 'list-check',
+        action: 'read',
+        subject: 'Administrator',
+      },
+      {
+        title: 'Ekstrakurikuler',
+        to: 'manual-ekskul',
+        icon: 'running',
+        action: 'read',
+        subject: 'Administrator',
+      },
+      {
+        title: 'DU/DI (PKL)',
+        to: 'manual-dudi',
+        icon: 'briefcase',
+        action: 'read',
+        subject: 'Administrator',
+      },
+      {
+        title: 'Pusat Cetak & Rekap',
+        to: 'manual-rekap-cetak',
+        icon: 'printer',
+        action: 'read',
+        subject: 'Administrator',
+      },
+    ],
+  },
+  {
     title: 'Referensi',
     icon: 'list',
     children: [

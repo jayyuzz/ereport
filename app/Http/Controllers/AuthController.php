@@ -75,8 +75,8 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $login = request()->input('email');
-        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
-        $namaField = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'Email' : 'Username';
+        $field = 'email';
+        $namaField = 'Email/NIP';
         request()->merge([$field => $login]);
         $request->validate(
             [
@@ -364,8 +364,8 @@ class AuthController extends Controller
             request()->validate(
                 [
                     'name' => ['required', 'string', 'max:255'],
-                    'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->user_id, 'user_id')],
-                    'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
+                    'email' => ['required', 'string', 'max:255', Rule::unique('users')->ignore($user->user_id, 'user_id')],
+                    'photo' => ['nullable', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
                     'password' => [
                         'nullable',
                         'confirmed',
